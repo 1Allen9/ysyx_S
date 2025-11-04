@@ -298,6 +298,7 @@ int List_rm_index(LinkList *list, int idx)
 
 /*****
   * idx start from 0
+  * retrun num value
   */
 int List_find_index(LinkList *list, int idx)
 {
@@ -325,6 +326,28 @@ int List_find_index(LinkList *list, int idx)
 	}
 }
 
+/******
+  * idx start from 0
+  * return node address
+  */
+ListNode *List_search_by_index(LinkList *list, int idx)
+{
+	db_chk_null(list);
+	db_chk_lt_zero(idx);
+
+	if(list->cnt <= 0) { printf("invalid list\n"); return NULL;}
+
+	ListNode *node = list->head;
+	int i = 0;
+	while( i != idx)
+	{
+		node = node->next;
+		i++;
+	}
+	return node;
+}
+
+
 LinkList *List_copy(LinkList *list)
 {
 	db_chk_null(list);
@@ -340,6 +363,11 @@ LinkList *List_copy(LinkList *list)
 	return new_list;
 }
 
+/*****
+  * break the ori linklist
+  * create a new linklist to record the second half
+  * idx is the second half list's head node idx
+  */
 LinkList *List_split(LinkList *list, int idx)
 {
 	db_chk_null(list);

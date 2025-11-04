@@ -104,7 +104,11 @@ int main(int argc, char *argv[])
 	Print_LinkList_HeadtoTail(words);
 
 
+	printf("======== merge sort test =========\n");
+	//printf("No.3 idx str: %s\n", List_search_by_index(words, 3)->str_val);
+	merge_sort_split(words, 0, words->cnt - 1, INC_SORT, STR_SORT);
 
+	Print_LinkList_HeadtoTail(words);
 	List_destroy(words);
 
 	return 0;

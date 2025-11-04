@@ -38,6 +38,7 @@ LinkList *List_connect(LinkList *list1, LinkList *list2);
 void Insert_StrNode_to_Head(LinkList *list, char *s);
 void Insert_StrNode_to_Tail(LinkList *list, char *s);
 void ListNode_Swap(ListNode *node1, ListNode *node2);
+ListNode *List_search_by_index(LinkList *list, int idx);
 
 
 #endif
