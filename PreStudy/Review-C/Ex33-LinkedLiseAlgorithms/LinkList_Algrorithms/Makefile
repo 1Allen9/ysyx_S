@@ -25,5 +25,5 @@ leak_test:
 
 clean:
 	rm -rf  $(OBJECTS) ${TARGET}
-	rm *core.[0-9]*
+	rm -rf *core.[0-9]*
 
