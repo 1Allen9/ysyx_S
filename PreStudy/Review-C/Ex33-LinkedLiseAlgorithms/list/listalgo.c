@@ -1,4 +1,5 @@
 #include "listalgo.h"
+#include "list.h"
 #include "debug.h"
 
 int Is_List_Sorted(LinkList *list, int sort_mode, int cmp_mode)
@@ -84,6 +85,10 @@ void MergeInsertToListTail(LinkList *list, ListNode *node, int cmp_mode)
 	}
 }
 
+/// @brief copy node value to list no.idx list_node
+/// @param list target list
+/// @param node src node 
+/// @param idx target node number in list
 void SetValueToOriLinkList(LinkList *list, ListNode *node, int idx)
 {
 	ListNode *ori_node = List_search_by_index(list, idx);
@@ -123,6 +128,7 @@ void ShowListByIndex(LinkList *list, int st, int sp)
 
 
 //LinkList *List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mode, int cmp_mode)
+#if 0
 void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mode, int cmp_mode)
 {
 	//LinkList *merge_list = List_create();
@@ -145,6 +151,8 @@ void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mod
 	
 	ListNode *node = List_search_by_index(list, st);
 	l = 0;
+	/******** copy sorce value to two unsorted part ********/
+	// copy left note to LinkList l_left
 	while(i1 <= mid)
 	{
 		SetValueToOriLinkList(l_left, node, l++);
@@ -153,6 +161,7 @@ void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mod
 	}
 
 	int r = 0;
+	// copy right note to LinkList l_right
 	for(r = 0; r < (sp - (mid + 1) + 1); r++)
 	{
 		Insert_Node_to_Tail(l_right, 8);
@@ -169,18 +178,6 @@ void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mod
 	ListNode *n1 = l_left->head;
 	ListNode *n2 = l_right->head;
 	i1 = st; i2 = mid + 1;
-
-#if DEG
-	printf("******** before merge ********\n");
-	printf("st %d, mid %d, sp %d\n", st, mid, sp);
-	printf("i1 %d, i2 %d\n", i1, i2);
-	printf("1st half head val:[%d, %s]\n", n1->num, n1->str_val);
-	printf("2ed half head val:[%d, %s]\n", n2->num, n2->str_val);
-	printf(">>>> first half merge: ");
-	ShowListByIndex(list, st, mid);
-	printf(">>>> second half merge: ");
-	ShowListByIndex(list, mid + 1, sp);
-#endif	
 
 	while((i1 <= mid) && (i2 <= sp))
 	{
@@ -217,20 +214,58 @@ void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mod
 		i2++;
 	}
 
-#if DEG
-	printf("at merge i1 %d, i2 %d\n", i1, i2);
-
-	printf("******** after merge ********\n");
-	printf(">>>> first half merge: ");
-	ShowListByIndex(list, st, mid);
-	printf(">>>> second half merge: ");
-	ShowListByIndex(list, mid + 1, sp);
-#endif
-
 	free(n1);
 	free(n2);
 	List_destroy(l_left);
 	List_destroy(l_right);
+	
+//	return merge_list;
+}
+#endif
+void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mode, int cmp_mode)
+{
+	db_chk_null(list);
+
+	int i1 = st, i2 = mid + 1;
+
+	int l = 0;
+	
+	// ListNode *tmp_node = NULL;
+	l = 0;
+	/******** copy sorce value to two unsorted part ********/
+
+	int r = 0;
+	i1 = st; i2 = mid + 1;
+	ListNode *n1 = List_search_by_index(list, i1);
+	ListNode *n2 = List_search_by_index(list, i2);
+	// ListNode *pre_n = NULL;
+	while((i1 <= mid) && (i2 <= sp))
+	{
+		n1 = List_search_by_index(list, i1);
+		n2 = List_search_by_index(list, i2);
+		l = i1; r = i2;
+		if(is_sorted(n1, n2, sort_mode, cmp_mode) > 0 )
+		{
+			// take out ListNode n2
+			// ListNode_valcopy(tmp_node, n2);
+			// shift list
+			while(r != l)
+			{
+				n2 = List_search_by_index(list, r);
+				ListNode_Swap(n2->prev, n2);
+				// ListNode_valcopy(n2, pre_n);
+				r--;
+			}
+			i2++;
+		}
+		else
+		{
+			i1++;
+		}
+	}
+
+	free(n1);
+	free(n2);
 	
 //	return merge_list;
 }

@@ -5,8 +5,9 @@
 #include "autotest.h"
 #include "listalgo.h"
 
+// char *values[] = {"XXXX", "1234", "abcd", "xjvef", "NDSS"};
+char *values[] = {"abbb", "bbcccc", "ddffff", "zzxxx", "jjkkkk"};
 
-char *values[] = {"XXXX", "1234", "abcd", "xjvef", "NDSS"};
 #define NUM_VALUES		5
 
 int main(int argc, char *argv[])
@@ -89,19 +90,20 @@ int main(int argc, char *argv[])
 	int i = 0;
 	for(i = 0; i < NUM_VALUES; i++)
 	{
-
+		// printf("No.%d, str: %s\n",i, values[i]);
 		Insert_StrNode_to_Tail(words, values[i]);
 	}
 
 	Print_LinkList_HeadtoTail(words);
-	ListNode_Swap(words->head, words->tail);
-	Print_LinkList_HeadtoTail(words);
+	// printf("---- swap head & tail ----\n");
+	// ListNode_Swap(words->head, words->tail);
+	// Print_LinkList_HeadtoTail(words);
 
-	printf("---- boubbble sort test ----\n");
-	List_boubble_sort(words, INC_SORT, STR_SORT);
-	Print_LinkList_HeadtoTail(words);
-	List_boubble_sort(words, DEC_SORT, STR_SORT);
-	Print_LinkList_HeadtoTail(words);
+	// printf("---- boubbble sort test ----\n");
+	// List_boubble_sort(words, INC_SORT, STR_SORT);
+	// Print_LinkList_HeadtoTail(words);
+	// List_boubble_sort(words, DEC_SORT, STR_SORT);
+	// Print_LinkList_HeadtoTail(words);
 
 
 	printf("======== merge sort test =========\n");

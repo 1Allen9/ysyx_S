@@ -49,7 +49,7 @@ void Insert_StrNode_to_Tail(LinkList *list, char *s)
 {
 	ListNode *node = calloc(1, sizeof(ListNode));
 	strcpy(node->str_val, s);
-
+	// printf("DBG: args:%s, str_val:%s\n", s, node->str_val);
 	if(list->cnt == 0)
 	{
 		list->head = node;
