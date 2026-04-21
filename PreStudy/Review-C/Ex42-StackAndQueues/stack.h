@@ -23,7 +23,7 @@ void Stack_destroy(Stack *stack)
 	Stack *top = NULL;
 	top = stack->next;
 	Stack *tmp = NULL;
-
+	// if(!top) return;
 	for(top = stack->next; top != NULL; )
 	{
 		tmp = top;
@@ -53,9 +53,11 @@ char *Stack_pop(Stack *stack)
 	Stack *old_top = NULL;
 	Stack *new_top = NULL;
 	char* value = NULL;
-	old_top - stack->next;
+
+	old_top = stack->next;
 	new_top = old_top->next;
 	value = old_top->value;
+	stack->next = new_top;
 
 	free(old_top);
 	return value;
