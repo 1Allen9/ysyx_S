@@ -2,7 +2,7 @@
 #include "queue.h"
 #include <assert.h>
 
-stack Queue *queue = NULL;
+static Queue *queue = NULL;
 char *tests[] = {"test1 data", "test2 data", "test3 data"};
 #define NUM_TESTS 3
 
@@ -35,7 +35,7 @@ char *test_send_recv()
 
 	QUEUE_FOREACH(queue, cur)
 	{
-		deubg("VAL: %s", (char *)cur->value);
+		debug("VAL: %s", (char *)cur->value);
 	}
 
 	for(i = 0; i < NUM_TESTS; i++)
