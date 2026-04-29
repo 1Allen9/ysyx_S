@@ -1,0 +1,75 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/mao/ysyx-record/PreStudy/Review-C/Ex42-StackAndQueues/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+$(TARGET)	Makefile	/^$(TARGET): $(SRC) $(HEAD)$/;"	t
+CFALGS	Makefile	/^CFALGS = -g -Wall$/;"	m
+Func1	try/main.c	/^void Func1(int *a)$/;"	f	typeref:typename:void
+HEAD	Makefile	/^HEAD = $(wildcard src\/**\/*.h src\/*.h *.h)$/;"	m
+Insert_num	try/main.c	/^void Insert_num(Node* list, int num)$/;"	f	typeref:typename:void
+List_create	try/main.c	/^Node* List_create(void)$/;"	f	typeref:typename:Node *
+NODE	try/main.c	/^typedef struct NODE$/;"	s	file:
+NUM_TESTS	queue_test.c	/^#define NUM_TESTS /;"	d	file:
+NUM_TESTS	stack_test.c	/^#define NUM_TESTS /;"	d	file:
+Node	try/main.c	/^}Node;$/;"	t	typeref:struct:NODE	file:
+OBJ	Makefile	/^OBJ = $(patsubst %.c,%.o,$(SRC))$/;"	m
+QUEUE	Makefile	/^QUEUE: queue_test.o $(HEAD)$/;"	t
+RUN_TESTS	minunit.h	/^#define RUN_TESTS(/;"	d
+SRC	Makefile	/^SRC = $(wildcard src\/**\/*.c src\/*.c *.c)$/;"	m
+STACK	Makefile	/^STACK: stack_test.o $(HEAD)$/;"	t
+STACK_FOREACH	stack.h	/^#define STACK_FOREACH(/;"	d
+Stack	stack.h	/^typedef struct Stack$/;"	s
+Stack	stack.h	/^}Stack;$/;"	t	typeref:struct:Stack
+Stack_count	stack.h	/^int Stack_count(Stack *stack)$/;"	f	typeref:typename:int
+Stack_create	stack.h	/^Stack *Stack_create()$/;"	f	typeref:typename:Stack *
+Stack_destroy	stack.h	/^void Stack_destroy(Stack *stack)$/;"	f	typeref:typename:void
+Stack_peek	stack.h	/^char *Stack_peek(Stack *stack)$/;"	f	typeref:typename:char *
+Stack_pop	stack.h	/^char* Stack_pop(Stack *stack)$/;"	f	typeref:typename:char *
+Stack_push	stack.h	/^void Stack_push(Stack *stack, char *cValue)$/;"	f	typeref:typename:void
+TARGET	Makefile	/^TARGET = StackAndQueues$/;"	m
+TransVal	try/main.c	/^void TransVal(int *a)$/;"	f	typeref:typename:void
+__QUEUE_H__	queue.h	/^#define __QUEUE_H__$/;"	d
+__STACK_H__	stack.h	/^#define __STACK_H__$/;"	d
+__dbg_h__	dbg.h	/^#define __dbg_h__$/;"	d
+_minunit_h	minunit.h	/^#define _minunit_h$/;"	d
+all	Makefile	/^all: STACK QUEUE$/;"	t
+all_tests	queue_test.c	/^char *all_tests()$/;"	f	typeref:typename:char *
+all_tests	stack_test.c	/^char *all_tests()$/;"	f	typeref:typename:char *
+check	dbg.h	/^#define check(/;"	d
+check_debug	dbg.h	/^#define check_debug(/;"	d
+check_mem	dbg.h	/^#define check_mem(/;"	d
+clean	Makefile	/^clean:$/;"	t
+clean_errno	dbg.h	/^#define clean_errno(/;"	d
+debug	dbg.h	/^#define debug(/;"	d
+g_num	try/main.c	/^int *g_num = NULL;$/;"	v	typeref:typename:int *
+log_err	dbg.h	/^#define log_err(/;"	d
+log_warn	dbg.h	/^#define log_warn(/;"	d
+main	try/main.c	/^void main(void)$/;"	f	typeref:typename:void
+makefile.configureOnOpen	.vscode/settings.json	/^    "makefile.configureOnOpen": true$/;"	b
+mu_assert	minunit.h	/^#define mu_assert(/;"	d
+mu_run_test	minunit.h	/^#define mu_run_test(/;"	d
+mu_suite_start	minunit.h	/^#define mu_suite_start(/;"	d
+next	stack.h	/^	struct Stack *next;$/;"	m	struct:Stack	typeref:struct:Stack *
+next	try/main.c	/^	struct NODE *next;$/;"	m	struct:NODE	typeref:struct:NODE *	file:
+queue	queue_test.c	/^stack Queue *queue = NULL;$/;"	v	typeref:typename:stack Queue *
+sentinel	dbg.h	/^#define sentinel(/;"	d
+stack	stack_test.c	/^static Stack *stack = NULL;$/;"	v	typeref:typename:Stack *	file:
+test_create	queue_test.c	/^char *test_create()$/;"	f	typeref:typename:char *
+test_create	stack_test.c	/^char *test_create()$/;"	f	typeref:typename:char *
+test_destroy	queue_test.c	/^char *test_destroy()$/;"	f	typeref:typename:char *
+test_destroy	stack_test.c	/^char *test_destroy()$/;"	f	typeref:typename:char *
+test_push_pop	stack_test.c	/^char *test_push_pop()$/;"	f	typeref:typename:char *
+test_run	minunit.h	/^int test_run;$/;"	v	typeref:typename:int
+test_send_recv	queue_test.c	/^char *test_send_recv()$/;"	f	typeref:typename:char *
+tests	queue_test.c	/^char *tests[] = {"test1 data", "test2 data", "test3 data"};$/;"	v	typeref:typename:char * []
+tests	stack_test.c	/^char *tests[] = {"test1 data", "test2 data", "test3 data"};$/;"	v	typeref:typename:char * []
+trans_num	try/main.c	/^int trans_num = 0;$/;"	v	typeref:typename:int
+value	stack.h	/^	void *value;$/;"	m	struct:Stack	typeref:typename:void *
+value	try/main.c	/^	int value;$/;"	m	struct:NODE	typeref:typename:int	file:
