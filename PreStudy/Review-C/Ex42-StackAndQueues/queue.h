@@ -45,7 +45,7 @@ void Queue_destroy(Queue *queue)
 void Queue_send(Queue *queue, char *cVal)
 {
 	Queue *node = (Queue *)malloc(sizeof(Queue));
-	if( node == NULL) printf("no room for new queue\n"); return ;
+	if( node == NULL) {printf("no room for new queue\n"); return ;}
 
 	node->value = cVal;
 	node->next = NULL;
