@@ -147,7 +147,7 @@ void Print_LinkList_HeadtoTail(LinkList *list)
 	else
 	{
 		ListNode *cur_node = list->head;
-		printf("node num val:");
+		
 		for(cur_node = list->head; cur_node != NULL; cur_node = cur_node->next)
 		{
 			printf(" %d", cur_node->num);
@@ -336,14 +336,19 @@ ListNode *List_search_by_index(LinkList *list, int idx)
 	db_chk_lt_zero(idx);
 
 	if(list->cnt <= 0) { printf("invalid list\n"); return NULL;}
+	// Print_LinkList_HeadtoTail(list);
 
 	ListNode *node = list->head;
 	int i = 0;
+	// printf("i:%d -> ",i);
 	while( i != idx)
 	{
 		node = node->next;
+		// printf(" >[next node]< ");
 		i++;
+		// printf("search_by_idx, i=%d, idx=%d\n", i, idx);
 	}
+	// printf("\n");
 	return node;
 }
 
@@ -446,6 +451,7 @@ void ListNode_valcopy(ListNode *node1, ListNode *node2)
 
 }
 
+//only swap value
 void ListNode_Swap(ListNode *node1, ListNode *node2)
 {
 	db_chk_null(node1);

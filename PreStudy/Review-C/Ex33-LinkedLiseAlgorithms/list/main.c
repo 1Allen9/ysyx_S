@@ -7,6 +7,7 @@
 
 // char *values[] = {"XXXX", "1234", "abcd", "xjvef", "NDSS"};
 char *values[] = {"abbb", "bbcccc", "ddffff", "zzxxx", "jjkkkk"};
+// char *values[] = {"eeeee", "ddddd", "ccccc", "bbbbb", "aaaaa"};
 
 #define NUM_VALUES		5
 
@@ -107,9 +108,16 @@ int main(int argc, char *argv[])
 
 
 	printf("======== merge sort test =========\n");
-	//printf("No.3 idx str: %s\n", List_search_by_index(words, 3)->str_val);
+	//printf("No.%d idx str: %s\n", 2, List_search_by_index(words, 2)->str_val);
 	merge_sort_split(words, 0, words->cnt - 1, INC_SORT, STR_SORT);
-
+	Print_LinkList_HeadtoTail(words);
+	merge_sort_split(words, 0, words->cnt - 1, DEC_SORT, STR_SORT);
+	// List_merge_sort_merge(words, 0, 1, 2, DEC_SORT, STR_SORT);
+	/*
+	ListNode *n1 = List_search_by_index(words, 0);
+	ListNode *n2 = List_search_by_index(words, 2);
+	*/
+	// printf("######## merge sort done\n");
 	Print_LinkList_HeadtoTail(words);
 	List_destroy(words);
 

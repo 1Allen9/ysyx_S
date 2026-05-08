@@ -128,6 +128,7 @@ void ShowListByIndex(LinkList *list, int st, int sp)
 
 
 //LinkList *List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mode, int cmp_mode)
+///////  ori merge  ////////
 #if 0
 void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mode, int cmp_mode)
 {
@@ -151,7 +152,7 @@ void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mod
 	
 	ListNode *node = List_search_by_index(list, st);
 	l = 0;
-	/******** copy sorce value to two unsorted part ********/
+	/******** copy source value to two unsorted part ********/
 	// copy left note to LinkList l_left
 	while(i1 <= mid)
 	{
@@ -222,53 +223,88 @@ void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mod
 //	return merge_list;
 }
 #endif
+///////  advance merge, merge no more create list  ////////
+#if 1
 void List_merge_sort_merge(LinkList *list, int st, int mid, int sp, int sort_mode, int cmp_mode)
 {
 	db_chk_null(list);
 
 	int i1 = st, i2 = mid + 1;
 
-	int l = 0;
-	
-	// ListNode *tmp_node = NULL;
-	l = 0;
-	/******** copy sorce value to two unsorted part ********/
+	// int l = 0;
+	// int r = 0;
+	// l = 0;
+	// printf("Merge idx = st;%d, mid:%d, sp:%d\n", st, mid, sp);
+	ListNode *tmp_node = calloc(1, sizeof(ListNode));
 
-	int r = 0;
 	i1 = st; i2 = mid + 1;
+
 	ListNode *n1 = List_search_by_index(list, i1);
 	ListNode *n2 = List_search_by_index(list, i2);
+
 	// ListNode *pre_n = NULL;
 	while((i1 <= mid) && (i2 <= sp))
 	{
 		n1 = List_search_by_index(list, i1);
+		// printf("[>>>>] search n1 done\n");
 		n2 = List_search_by_index(list, i2);
-		l = i1; r = i2;
+		// printf("[>>>>] search n2 done\n");
+
+		// l = i1; r = i2;
 		if(is_sorted(n1, n2, sort_mode, cmp_mode) > 0 )
 		{
-			// take out ListNode n2
-			// ListNode_valcopy(tmp_node, n2);
-			// shift list
-			while(r != l)
+			// printf("move n2 before n1\n");
+			// tmp_node = n2;//all node value will be same
+			tmp_node->num = n2->num;
+			strcpy(tmp_node->str_val, n2->str_val);
+			ListNode *cur = n2->prev;
+			#if DBG
+			printf("[init] n2, str:%s, tmp str:%s, cur str:%s, cur->next: %s\n", 
+				n2->str_val, tmp_node->str_val, cur->str_val, cur->next->str_val);
+			#endif
+			//**** move n2 prve n1 ****/
+			// move prev node val to next
+			// until n1, switch position
+			if(cur == n1)//only 2 node on two side
 			{
-				n2 = List_search_by_index(list, r);
-				ListNode_Swap(n2->prev, n2);
-				// ListNode_valcopy(n2, pre_n);
-				r--;
+				n2->num = cur->num;
+				strcpy(n2->str_val, cur->str_val);
 			}
+			else
+			{
+
+				while(cur != n1)
+				{
+					cur->next->num = cur->num;
+					strcpy(cur->next->str_val, cur->str_val);
+					cur = cur->prev;//pointer move to prev
+	
+				}
+				cur->next->num = cur->num;
+				strcpy(cur->next->str_val, cur->str_val);
+			}
+
+			cur->num = tmp_node->num;
+			strcpy(cur->str_val, tmp_node->str_val);
+			
+			i1++;
 			i2++;
 		}
 		else
 		{
+			// printf("NOT move n1 and n2\n");
 			i1++;
 		}
+
 	}
 
-	free(n1);
-	free(n2);
+	free(tmp_node);
+	// free(n1); ///// I am foolish
+	// free(n2);
 	
 //	return merge_list;
 }
+#endif
 
 void merge_sort_split(LinkList *list, int start, int stop, int sort_mode, int cmp_mode)
 {
@@ -277,9 +313,7 @@ void merge_sort_split(LinkList *list, int start, int stop, int sort_mode, int cm
 
 
 
-#if 0
-	printf("st:%d mid:%d sp:%d\n", start, mid, stop);
-#endif
+
 	//if(start == mid) 
 	if(start == stop) 
 	{
@@ -287,7 +321,11 @@ void merge_sort_split(LinkList *list, int start, int stop, int sort_mode, int cm
 		return;
 	}
 
+#if 0
+	printf("split idx = st:%d mid:%d sp:%d\n", start, mid, stop);
+#endif
 	merge_sort_split(list, start, mid, sort_mode, cmp_mode);
+	// printf("split ids = st:%d mid:%d sp:%d\n", start, mid, stop);
 	merge_sort_split(list, mid+1, stop, sort_mode, cmp_mode);
 
 #if (DEG)
